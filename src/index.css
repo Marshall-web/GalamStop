@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --u: clamp(0.62px, min(calc(100vw / 1600), calc(100vh / 900)), 1.35px);
+  --ts-bg: #080B09;
+  --ts-panel: #111713;
+  --ts-cream: #F5EFE2;
+  --ts-muted: #9BA69B;
+  --ts-green: #A7D66D;
+  --ts-amber: #E7AD4B;
+  --ts-red: #D96B62;
+  --ts-blue: #6BA4D9;
+  --ts-resolved: #5F8A5A;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ts-bg);
+    color: var(--ts-cream);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: 'Antonio', sans-serif;
+}
+
+.font-sans-ui {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom MapLibre overrides for dark intelligence styling */
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(8, 11, 9, 0.72) !important;
+  color: #9BA69B !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 3px !important;
+  backdrop-filter: blur(6px);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #F5EFE2 !important;
+  opacity: 0.75;
+}
+
+/* Subtle custom scrollbars for floating intelligence panels */
+.ts-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.ts-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ts-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 239, 226, 0.16);
+  border-radius: 2px;
+}
+
+.ts-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 214, 109, 0.45);
+}
+
+@keyframes ts-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.ts-anomaly-pulse {
+  animation: ts-pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-anomaly-pulse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

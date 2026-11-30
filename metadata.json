@@ -1,0 +1,6 @@
+{
+  "name": "TerraScope",
+  "description": "An environmental intelligence platform using satellite imagery to monitor land, rivers, and detect unusual environmental changes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
